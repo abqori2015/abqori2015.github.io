@@ -723,31 +723,27 @@ nav .nav-links a:hover {
   overflow: Hidden;
 }
 
-.fill-1,
-.fill-2,
-.fill-3,
-.fill-5,
+.fill-10,
+.fill-20,
+.fill-30,
 .fill-50 {
   height: 100%;
   border-radius: 20px;
+  background: #ff762f;
 }
 
-.fill-1 {
-  width: 40%;
-  background: #ff762f;
-}
-.fill-2 {
-  width: 20%;
-  background: #ff762f;
-}
-.fill-3,
-.fill-5 {
-  width: 10%;
-  background: #ff762f;
-}
 .fill-50 {
   width: 50%;
-  background: #ff762f;
+}
+.fill-30 {
+  width: 30%;
+}
+
+.fill-20 {
+  width: 20%;
+}
+.fill-10 {
+  width: 10%;
 }
 
 /* Sembunyikan Radio Input */
@@ -786,6 +782,7 @@ nav .nav-links a:hover {
   text-align: center;
   transition: 0.4s;
   color: #eaeaea;
+  cursor: pointer;
 }
 
 .tab-content {
