@@ -967,7 +967,7 @@ nav .nav-links a:hover {
 }
 
 .achievement-card:hover {
-  transform: translateY(-5px);
+  transform: scale(1.05);
   box-shadow: 0 5px 12px rgba(255, 115, 0, 0.3);
   background-color: #1d1d1d;
 }
@@ -1015,96 +1015,113 @@ nav .nav-links a:hover {
 }
 
 /* OVERLAY */
-
+/* OVERLAY - VERSI RINGAN & MULUS */
 .overlay {
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  border-radius: 0%;
-  margin: auto;
   position: fixed;
-  top: 0;
-  left: 0;
-  background-color: rgba(0, 0, 0, 0);
+  inset: 0; /* Menggantikan top:0, left:0, right:0, bottom:0 */
+  background-color: rgba(0, 0, 0, 0.85);
   z-index: 9999;
-  transition: 0.8s;
-}
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-.overlay img {
-  margin: 50px auto 0;
-  max-width: 90%;
-  max-height: 80%;
-  border-radius: 0;
-  /* box-shadow: 3px 3px 4px gold; */
-}
-
-.overlay .ser-container {
-  margin: auto;
-  background-color: #4d4d4d;
-  width: 800px;
-  height: 500px;
-  border-radius: 15px;
-  margin-top: 75px;
-}
-
-.overlay:target img {
-  animation: zoom-fade 1s;
+  /* Sembunyikan tanpa merusak layout (anti-lag) */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
 }
 
 .overlay:target {
-  width: auto;
-  height: auto;
-  bottom: 0;
-  right: 0;
-  background-color: rgba(0, 0, 0, 0.8);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
+.overlay .ser-container {
+  position: relative;
+  background-color: #2a2a2a;
+  width: 90%;
+  max-width: 800px;
+  max-height: 85vh;
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Animasi ringan GPU */
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+
+.overlay:target .ser-container {
+  transform: scale(1);
+}
+
+.overlay img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 0;
+}
+
+/* TOMBOL CLOSE, NEXT, PREV */
 .overlay .close {
-  text-decoration: none;
   position: absolute;
-  top: -1%;
-  right: 18%;
-  z-index: 99;
-  opacity: 0;
+  top: 20px;
+  right: 25px;
+  z-index: 100;
+  opacity: 0.8;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
 }
 
-.overlay:target .close {
-  animation: slide-fade 1s 1s forwards;
+.overlay .close:hover {
+  opacity: 1;
+  transform: scale(1.1);
 }
-
-.overlay:target .next {
-  animation: fade 1s 1s forwards;
-}
-
-.overlay:target .prev {
-  animation: fade 1s 1s forwards;
-}
-
 /* OVERLAY END */
 
-/* NAVIGATION */
+.next,
+.prev {
+  width: 50px;
+  height: 50px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  text-indent: -9999px;
+  z-index: 100;
+  opacity: 0.8;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
 
 .next {
-  width: 57px;
-  height: 59px;
   background-image: url(./image/next2.png);
-  position: absolute;
-  top: 275px;
-  right: 150px;
-  text-indent: -999999999px;
-  opacity: 0;
+  right: 30px;
 }
 
 .prev {
-  width: 57px;
-  height: 59px;
   background-image: url(./image/prev2.png);
-  position: absolute;
-  top: 275px;
-  left: 150px;
-  text-indent: -999999999px;
-  opacity: 0;
+  left: 30px;
 }
+
+.next:hover,
+.prev:hover {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* NAVIGATION */
 
 /* ACHIEVEMENT SECTION END */
 
