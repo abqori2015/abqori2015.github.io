@@ -822,8 +822,8 @@ nav .nav-links a:hover {
 }
 
 .project-card {
-  background-color: #111726;
-  border: 1px solid #1e293b;
+  background-color: #1a1a1a;
+  border: 1px solid #ff6d19;
   border-radius: 12px;
   padding: 16px;
 
@@ -839,7 +839,7 @@ nav .nav-links a:hover {
 .project-card:hover {
   transform: translateY(-5px);
   border-color: #e86e3c;
-  background-color: #151e30;
+  background-color: #1d1d1d;
 }
 
 .card-preview {
@@ -940,6 +940,7 @@ nav .nav-links a:hover {
   display: flex;
   flex-direction: column;
   width: 100%;
+  height: 500px;
 }
 
 .achievement-container {
@@ -947,6 +948,38 @@ nav .nav-links a:hover {
   justify-content: center;
   gap: 15px;
   width: 100%;
+}
+
+.achievement-card {
+  background-color: #161616;
+  border: 1px solid #e7602a;
+  box-shadow: 0 2px 10px rgba(255, 144, 17, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  flex: 1 1 240px;
+  max-width: 280px;
+
+  transition: 0.3s ease;
+}
+
+.achievement-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 12px rgba(255, 115, 0, 0.3);
+  background-color: #1d1d1d;
+}
+
+.achievement-card .card-description {
+  font-size: 18px;
+  color: #eaeaea;
+}
+
+.achievement-card .card-description span {
+  font-size: 10px;
+  color: #999;
 }
 
 .achievement-set {
@@ -964,10 +997,6 @@ nav .nav-links a:hover {
 .achievement-set:hover {
   transform: scale(1.1);
   filter: brightness(100%);
-}
-
-.achievement-gallery {
-  display: flex;
 }
 
 .achievement-container .achievement-gallery .thumb a img {
@@ -1089,7 +1118,6 @@ nav .nav-links a:hover {
 }
 
 .footer-col {
-  /* float: left; */
   width: 33.33%;
 }
 
