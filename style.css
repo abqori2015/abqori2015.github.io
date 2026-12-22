@@ -1,4 +1,4 @@
-/* http://meyerweb.com/eric/tools/css/reset/ 
+/* http://meyerweb.com 
    v2.0 | 20110126
    License: none (public domain)
 */
@@ -91,6 +91,7 @@ video {
   font: inherit;
   vertical-align: baseline;
 }
+
 /* HTML5 display-role reset for older browsers */
 article,
 aside,
@@ -105,17 +106,21 @@ nav,
 section {
   display: block;
 }
+
 body {
   line-height: 1;
 }
+
 ol,
 ul {
   list-style: none;
 }
+
 blockquote,
 q {
   quotes: none;
 }
+
 blockquote:before,
 blockquote:after,
 q:before,
@@ -123,6 +128,7 @@ q:after {
   content: "";
   content: none;
 }
+
 table {
   border-collapse: collapse;
   border-spacing: 0;
@@ -130,15 +136,12 @@ table {
 
 /*My CSS*/
 
-/*  PERUBAHAN 2: html diberi tinggi penuh  */
 html {
   height: 100%;
   background-color: #181818;
   scroll-behavior: smooth;
 }
-/*  AKHIR PERUBAHAN 2  */
 
-/*  PERUBAHAN 3: body jadi flex kolom, height:1450px DIHAPUS  */
 body {
   background-color: #181818;
   font-family: verdana;
@@ -148,13 +151,6 @@ body {
   display: flex;
   flex-direction: column;
 }
-/*  AKHIR PERUBAHAN 3  */
-
-/* body p {
-  font-size: 13px;
-  color: #dddddd;
-  margin-top: 10px;
-} */
 
 .text-link {
   text-decoration: none;
@@ -209,7 +205,6 @@ nav .logo {
 }
 
 /* LIST NAVIGASI (SISI KANAN) */
-
 nav .nav-links a {
   color: #bbbbbb;
   text-decoration: none;
@@ -278,7 +273,6 @@ nav .nav-links a:hover {
   background-color: white;
   transform: rotate(-45deg) translate(-1px, 0);
 }
-
 /* HAMBURGER MENU ANIMATION END */
 
 .section {
@@ -390,7 +384,6 @@ nav .nav-links a:hover {
   color: #e86e3c;
   font-size: 35px;
   margin-bottom: 20px;
-  /* font-weight: bold; */
 }
 
 .hero-name {
@@ -483,6 +476,7 @@ nav .nav-links a:hover {
   border-radius: 50%;
   border: 4px solid #f87538;
   animation: pulse-ring 3.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  will-change: transform, opacity;
 }
 
 .orbit-ring-r {
@@ -493,7 +487,6 @@ nav .nav-links a:hover {
   animation: spin-r 3.9s linear infinite;
 }
 
-/* Orbiting Dot */
 .orbit-ring-r::after {
   content: "";
   position: absolute;
@@ -537,7 +530,6 @@ nav .nav-links a:hover {
 }
 
 /* ABOUT SECTION */
-
 .about {
   background-color: #1f1f1f;
 }
@@ -552,7 +544,6 @@ nav .nav-links a:hover {
 }
 
 .about-text {
-  /* overflow: hidden; */
   color: #ffff;
   line-height: 1.6;
 }
@@ -621,11 +612,9 @@ nav .nav-links a:hover {
   font-size: 13px;
   line-height: 1.5;
 }
-
 /* ABOUT SECTION END */
 
 /* MY SKILL SECTION */
-
 .skill-container {
   display: flex;
   justify-content: center;
@@ -695,34 +684,29 @@ nav .nav-links a:hover {
   height: 42px;
   object-fit: contain;
 }
-
 .scratch-icon {
   width: 42px;
   height: 42px;
   object-fit: contain;
 }
-
 .skill-name {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 15px;
 }
-
 .skill-pgbr-cont {
   width: 100%;
   margin-top: -1px;
   display: block;
 }
-
 .track {
   width: 100%;
   height: 10px;
   background: #292f3a;
   border-radius: 20px;
-  overflow: Hidden;
+  overflow: hidden;
 }
-
 .fill-10,
 .fill-20,
 .fill-30,
@@ -731,47 +715,29 @@ nav .nav-links a:hover {
   border-radius: 20px;
   background: #ff762f;
 }
-
 .fill-50 {
   width: 50%;
 }
 .fill-30 {
   width: 30%;
 }
-
 .fill-20 {
   width: 20%;
 }
 .fill-10 {
   width: 10%;
 }
-
-/* Sembunyikan Radio Input */
 .tab-input {
   display: none;
 }
-
-/* Styling Tombol Tab Aktif */
-#tab1:checked ~ .tab-nav label[for="tab1"],
-#tab2:checked ~ .tab-nav label[for="tab2"],
-#tab3:checked ~ .tab-nav label[for="tab3"] {
-  background-color: #505050;
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(173, 173, 173, 0.3);
-  border: 2px solid #ff723a;
-  animation: tes 0.3s forwards;
-}
-
 .tab-nav {
   display: flex;
   justify-content: center;
   margin-bottom: 20px;
 }
-
 .tab-nav i {
   color: #e7602a;
 }
-
 .tab-btn {
   background-color: #302f2f;
   width: 200px;
@@ -780,85 +746,86 @@ nav .nav-links a:hover {
   line-height: 30px;
   border-radius: 10px;
   text-align: center;
-  transition: 0.4s;
   color: #eaeaea;
   cursor: pointer;
+  border: 2px solid transparent;
+  will-change: transform;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
+#tab1:checked ~ .tab-nav label[for="tab1"],
+#tab2:checked ~ .tab-nav label[for="tab2"],
+#tab3:checked ~ .tab-nav label[for="tab3"] {
+  background-color: #505050;
+  color: #fff;
+  border-color: #ff723a;
+  box-shadow: none;
+  animation: none;
+  transform: scale(1.08);
+}
 .tab-content {
   text-align: center;
   margin-bottom: 30px;
 }
-
-/* Sembunyikan Semua Panel Konten */
 .panel {
   display: none;
   opacity: 0;
 }
-
-/* Tampilkan Panel yang Sesuai dengan Radio checked */
 #tab1:checked ~ .tab-content #panel1,
 #tab2:checked ~ .tab-content #panel2,
 #tab3:checked ~ .tab-content #panel3 {
   display: block;
-  animation: fadeIn 0.7s forwards;
+  animation: fadeIn 0.7s ease-out forwards;
 }
-
 /* MY SKILL SECTION END */
-
 /* PROJECT SECTION */
-
 .project {
   background-color: #1f1f1f;
   text-decoration: none;
   border-bottom: none;
 }
-
 .project-container {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 20px;
 }
-
 .project-card {
   background-color: #1a1a1a;
-  border: 1px solid #ff6d19;
   border-radius: 12px;
   padding: 16px;
-
   display: flex;
   flex-direction: column;
-
   flex: 1 1 240px;
   max-width: 280px;
-
-  transition: 0.3s ease;
+  border: 1px solid transparent;
+  will-change: transform;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 }
-
 .project-card:hover {
   transform: translateY(-5px);
   border-color: #e86e3c;
   background-color: #1d1d1d;
 }
-
 .card-preview {
   width: 100%;
   height: 150px;
-
   border-radius: 8px;
   overflow: hidden;
-
   margin-bottom: 16px;
   background-color: #0b0f17;
 }
-
 .card-preview img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
 .card-header-info {
   display: flex;
   justify-content: space-between;
@@ -866,14 +833,12 @@ nav .nav-links a:hover {
   gap: 8px;
   margin-bottom: 8px;
 }
-
 .card-title {
   color: #ffffff;
   font-size: 1.1rem;
   font-weight: 600;
   margin: 0;
 }
-
 .tag-badge {
   background-color: #1e293b;
   color: #ff6b35;
@@ -883,7 +848,6 @@ nav .nav-links a:hover {
   border: 1px solid rgba(255, 107, 53, 0.2);
   white-space: nowrap;
 }
-
 .card-description {
   color: #94a3b8;
   font-size: 0.85rem;
@@ -892,14 +856,12 @@ nav .nav-links a:hover {
   text-align: start;
   flex-grow: 1;
 }
-
 .card-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: auto;
 }
-
 .view-link {
   color: #ff6b35;
   text-decoration: none;
@@ -912,120 +874,77 @@ nav .nav-links a:hover {
   color: #fc6428;
   text-decoration: underline;
 }
-
 .tech-stack {
   display: flex;
   gap: 13px;
 }
-
 .tech-stack .scratch-icon {
   width: 37px;
   height: 37px;
 }
-
 .js {
   width: 37px;
   height: 37px;
 }
-
 /* PROJECT SECTION END */
-
 /* ACHIEVEMENT SECTION */
 .achievement {
   display: flex;
   justify-content: center;
 }
-
 .main-achievement-cont {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 500px;
 }
-
 .achievement-container {
   display: flex;
   justify-content: center;
   gap: 15px;
   width: 100%;
 }
-
 .achievement-card {
   background-color: #161616;
-  border: 1px solid #e7602a;
-  box-shadow: 0 2px 10px rgba(255, 144, 17, 0.3);
+  border: 1px solid #1f1f1f;
   border-radius: 12px;
   padding: 16px;
-
   display: flex;
   flex-direction: column;
-
   flex: 1 1 240px;
   max-width: 280px;
-
   transition: 0.3s ease;
 }
-
 .achievement-card:hover {
-  transform: scale(1.05);
+  transform: translateY(-5px);
   box-shadow: 0 5px 12px rgba(255, 115, 0, 0.3);
   background-color: #1d1d1d;
+  border: 1px solid #e7602a;
 }
-
 .achievement-card .card-description {
   font-size: 18px;
   color: #eaeaea;
 }
-
 .achievement-card .card-description span {
   font-size: 10px;
   color: #999;
 }
-
-.achievement-set {
-  width: 125px;
-  height: 125px;
-  background-color: #3a3a3a;
-  border-radius: 10px;
-  text-decoration: none;
-  margin: 10px 0 0 0;
-  transition: 0.3s ease;
-  overflow: hidden;
-  filter: brightness(75%) blur(1px);
+.achievement-card p .date {
+  font-size: 13px;
+  color: #eaeaea;
 }
-
-.achievement-set:hover {
-  transform: scale(1.1);
-  filter: brightness(100%);
+.company {
+  color: #999;
 }
-
-.achievement-container .achievement-gallery .thumb a img {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  margin-top: 10px;
-  border-radius: 10px;
-  transition: 0.3s;
-  filter: brightness(75%) blur(1px);
-}
-
-.achievement-container .thumb a img:hover {
-  transform: scale(1.1);
-  filter: brightness(100%) blur(0);
-}
-
-/* OVERLAY */
-/* OVERLAY - VERSI RINGAN & MULUS */
+/* OVERLAY MODAL SERTIFIKAT */
 .overlay {
   position: fixed;
-  inset: 0; /* Menggantikan top:0, left:0, right:0, bottom:0 */
+  inset: 0;
   background-color: rgba(0, 0, 0, 0.85);
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  /* Sembunyikan tanpa merusak layout (anti-lag) */
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1033,46 +952,155 @@ nav .nav-links a:hover {
     opacity 0.3s ease,
     visibility 0.3s ease;
 }
-
 .overlay:target {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-.overlay .ser-container {
+.overlay .achievement-container {
   position: relative;
   background-color: #2a2a2a;
-  width: 90%;
-  max-width: 800px;
-  max-height: 85vh;
-  padding: 20px;
-  border-radius: 15px;
+  width: 92%;
+  max-width: 1080px;
+  height: auto;
+  min-height: 460px;
+  max-height: 92vh;
+  padding: 35px 30px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
-  justify-content: center;
-
-  /* Animasi ringan GPU */
+  justify-content: space-between;
+  gap: 25px;
+  box-sizing: border-box;
   transform: scale(0.95);
   transition: transform 0.3s ease;
 }
-
-.overlay:target .ser-container {
+.overlay:target .achievement-container {
   transform: scale(1);
 }
-
-.overlay img {
-  max-width: 100%;
-  max-height: 75vh;
-  object-fit: contain;
-  border-radius: 8px;
+/* Pembungkus Panah Kiri + Gambar + Panah Kanan */
+.overlay-img-cont {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex: 1.4;
+  min-width: 0;
   margin: 0;
 }
+/* Gambar Sertifikat */
+.achievement-img {
+  width: 100%;
+  max-width: 470px;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+/* Tombol Panah Kiri & Kanan */
+.next,
+.prev {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background-color: #1c1c1c;
+  color: #ffffff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 16px;
+  transition: 0.2s;
+}
+.next:hover,
+.prev:hover {
+  background-color: #e86e3c;
+  transform: scale(1.1);
+}
+/* Area Deskripsi Kanan */
+.overlay-description {
+  flex: 1;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 10px 10px 10px 25px;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #999;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+.overlay-description .tag-badge {
+  width: fit-content;
+  margin: 5px 0;
+}
+.overlay-description h3,
+.overlay-description p {
+  color: #eaeaea;
+  margin: 5px 0;
+  font-size: 20px;
+}
+.overlay-description p {
+  font-size: 15px;
+}
 
-/* TOMBOL CLOSE, NEXT, PREV */
+.overlay-description p {
+  font-size: 15px;
+}
+
+.overlay-description .date-cont {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.overlay-description .date,
+.overlay-description i {
+  margin: 7px 7px 7px 0;
+  color: #858585;
+}
+
+.overlay-button {
+  border: 1px solid #e6e6e6;
+  background-color: transparent;
+  cursor: pointer;
+  color: #e6e6e6;
+  transition: 0.2s;
+  width: 100%;
+  height: 50px;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.overlay-button:hover {
+  transform: scale(1.01);
+  border: 1px solid #e7602a;
+  box-shadow: 0 3px 8px rgba(255, 115, 0, 0.3);
+  color: #e7602a;
+}
+
+.overlay-button i {
+  color: #e6e6e6;
+}
+
+.overlay-button:hover i {
+  color: #e7602a !important;
+  transition: inherit;
+}
+
+.overlay .ncdc {
+  margin: 5px 0;
+}
+
+/* Tombol Close Modal */
 .overlay .close {
+  color: #ffffff;
   position: absolute;
-  top: 20px;
+  top: 25px;
   right: 25px;
   z-index: 100;
   opacity: 0.8;
@@ -1081,52 +1109,13 @@ nav .nav-links a:hover {
     transform 0.2s;
 }
 
-.overlay .close:hover {
-  opacity: 1;
-  transform: scale(1.1);
+.overlay .close i:hover {
+  transform: scale(1.05);
+  color: #fff;
 }
-/* OVERLAY END */
+/* OVERLAY END */ /* ACHIEVEMENT SECTION END */
 
-.next,
-.prev {
-  width: 50px;
-  height: 50px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  text-indent: -9999px;
-  z-index: 100;
-  opacity: 0.8;
-  transition:
-    opacity 0.2s,
-    transform 0.2s;
-}
-
-.next {
-  background-image: url(./image/next2.png);
-  right: 30px;
-}
-
-.prev {
-  background-image: url(./image/prev2.png);
-  left: 30px;
-}
-
-.next:hover,
-.prev:hover {
-  opacity: 1;
-  transform: translateY(-50%) scale(1.1);
-}
-
-/* NAVIGATION */
-
-/* ACHIEVEMENT SECTION END */
-
-/*FOOTER SECTION*/
-
+/* FOOTER SECTION */
 .section.footer {
   background-color: #111111;
   padding: 40px 50px;
@@ -1175,11 +1164,9 @@ nav .nav-links a:hover {
   margin: 0 6px;
   font-size: 13px;
 }
-
-/*FOOTER SECTION END*/
+/* FOOTER SECTION END */
 
 /* ANIMATION */
-
 @keyframes zoom-fade {
   0% {
     transform: scale(0);
@@ -1283,7 +1270,6 @@ nav .nav-links a:hover {
 }
 
 /* RESPONSIVE */
-
 @media (max-width: 768px) {
   .scroll-down {
     bottom: 15px;
@@ -1304,7 +1290,6 @@ nav .nav-links a:hover {
 
 /* TABLET */
 @media (max-width: 1024px) {
-  /* Navbar tetap satu baris */
   nav {
     padding: 12px 20px;
     align-items: center;
@@ -1331,10 +1316,7 @@ nav .nav-links a:hover {
     line-height: 1.8;
   }
 
-  /* Hero */
   .hero {
-    /* height: auto;
-    min-height: 650px; */
     padding: 100px 35px 90px;
   }
 
@@ -1378,7 +1360,6 @@ nav .nav-links a:hover {
 
 /* HP */
 @media (max-width: 768px) {
-  /* NAVBAR: link boleh turun baris dengan rapi */
   nav {
     padding: 12px 16px !important;
     align-items: center;
@@ -1406,7 +1387,6 @@ nav .nav-links a:hover {
     line-height: 1.8;
   }
 
-  /* Semua section */
   .section {
     padding: 30px 20px 40px;
     scroll-margin-top: 40px;
@@ -1419,14 +1399,12 @@ nav .nav-links a:hover {
 
   .section-text {
     margin: 20px 0px 20px 0px;
-    font-size: 17px;
+    font-size: 14px;
+    line-height: 1.7;
     color: #999;
   }
 
-  /* HERO */
   .hero {
-    /* min-height: 0;
-    height: auto; */
     padding: 145px 20px 100px;
     background-position: center;
   }
@@ -1463,7 +1441,6 @@ nav .nav-links a:hover {
     margin-top: 8px;
   }
 
-  /* FOTO PROFIL */
   .profile-container {
     position: relative;
     right: auto;
@@ -1504,7 +1481,6 @@ nav .nav-links a:hover {
     height: 11px;
   }
 
-  /* TOMBOL */
   .prfl .flex {
     justify-content: center;
     flex-wrap: wrap;
@@ -1525,7 +1501,6 @@ nav .nav-links a:hover {
     margin-left: 0;
   }
 
-  /* PANAH DISCOVER MORE */
   .scroll-down {
     height: 76px;
     bottom: 5%;
@@ -1631,27 +1606,10 @@ nav .nav-links a:hover {
     font-size: 13px;
   }
 
-  .section-text {
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
   /* PROJECT */
   .project-container {
     flex-wrap: wrap;
     gap: 18px;
-  }
-
-  .link-a {
-    margin: 0;
-  }
-
-  .project-set-a,
-  .project-set-b {
-    width: min(38vw, 200px);
-    height: 125px;
-    background-size: cover;
-    background-position: center;
   }
 
   /* ACHIEVEMENT */
@@ -1660,18 +1618,7 @@ nav .nav-links a:hover {
     gap: 12px;
   }
 
-  .achievement-gallery {
-    justify-content: center;
-  }
-
-  .achievement-container .achievement-gallery .thumb a img {
-    display: block;
-    width: min(38vw, 150px);
-    height: auto;
-    margin-top: 10px;
-  }
-
-  /* MODAL SERTIFIKAT */
+  /* MODAL SERTIFIKAT DI HP */
   .overlay:target {
     display: flex;
     align-items: center;
@@ -1680,49 +1627,47 @@ nav .nav-links a:hover {
     padding: 15px;
   }
 
-  .overlay .ser-container {
+  .overlay .achievement-container {
+    flex-direction: column;
     width: 100%;
     max-width: 600px;
     height: auto;
-    max-height: 85dvh;
+    max-height: 88dvh;
     margin: 0;
-    padding: 12px;
+    padding: 45px 15px 20px;
+    gap: 15px;
     box-sizing: border-box;
-    overflow: auto;
+    overflow-y: auto;
   }
 
-  .overlay img {
-    display: block;
-    max-width: 100%;
-    max-height: 65dvh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    margin: 35px auto 0;
+  .overlay-img-cont {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .achievement-img {
+    max-width: calc(100% - 80px);
+    max-height: 45dvh;
+    margin: 0;
   }
 
   .next,
   .prev {
-    top: 50%;
-    width: 38px;
-    height: 40px;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center;
-    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
   }
 
-  .next {
-    right: 8px;
-  }
-
-  .prev {
-    left: 8px;
+  .overlay-description {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid #555;
+    padding: 15px 5px 0;
   }
 
   .overlay .close {
-    top: 8px;
-    right: 12px;
+    top: 12px;
+    right: 15px;
   }
 
   /* FOOTER */
@@ -1824,28 +1769,12 @@ nav .nav-links a:hover {
     max-width: 280px;
   }
 
-  .project-set-a,
-  .project-set-b {
-    width: min(75vw, 280px);
-    height: 155px;
-  }
-
   .footer-col {
     width: 100%;
   }
 }
 
-/* RESPONSIVE BREAKPOINT */
-
-/* TABLET SIZE */
-@media screen and (max-width: 576px) {
-  nav ul {
-    width: 50%;
-  }
-}
-/* TABLET SIZE END */
-
-/* MOBILE SIZE */
+/* MOBILE MENU BREAKPOINT */
 @media screen and (max-width: 576px) {
   .menu-toggle {
     display: flex;
@@ -1871,6 +1800,4 @@ nav .nav-links a:hover {
     transform: translateX(0);
   }
 }
-/* MOBILE SIZE END */
-
 /* RESPONSIVE END */
