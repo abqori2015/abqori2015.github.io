@@ -1,10 +1,15 @@
+
+// HAMBURGER MENU
+
 const menuToggle = document.querySelector('.menu-toggle input');
 const nav = document.querySelector('nav ul');
 
 
 menuToggle.addEventListener('click' ,function(){
     nav.classList.toggle('slide');
-})
+});
+
+// HAMBURGER MENU END
 
 const viewLinkButtons = document.querySelectorAll('#achievementid .view-link');
 const closeButtons = document.querySelectorAll('.close');

@@ -167,11 +167,16 @@ nav {
   display: flex;
   padding: 15px 30px;
   position: fixed;
+  top: 0;
   right: 0;
   left: 0;
   justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
   z-index: 9;
 }
+
+/* ... kode body:has(...) biarkan tetap sama ... */
 
 body:has(#helloid:target) nav a[href="#helloid"],
 body:has(#aboutid:target) nav a[href="#aboutid"],
@@ -188,9 +193,10 @@ body:has(#contactid:target) nav a[href="#contactid"] {
 nav ul {
   list-style: none;
   display: flex;
+  align-items: center;
+  gap: 20px; /* Pengganti text-indent agar jarak antar menu rapi */
   margin: 0;
   padding: 0;
-  text-indent: 20px;
 }
 
 /* LOGO (SISI KIRI) */
@@ -892,18 +898,21 @@ nav .nav-links a:hover {
   display: flex;
   justify-content: center;
 }
+
 .main-achievement-cont {
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 500px;
+  height: auto;
 }
+
 .achievement-container {
   display: flex;
   justify-content: center;
   gap: 15px;
   width: 100%;
 }
+
 .achievement-card {
   background-color: #161616;
   border: 1px solid #1f1f1f;
@@ -915,27 +924,33 @@ nav .nav-links a:hover {
   max-width: 280px;
   transition: 0.3s ease;
 }
+
 .achievement-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 5px 12px rgba(255, 115, 0, 0.3);
   background-color: #1d1d1d;
   border: 1px solid #e7602a;
 }
+
 .achievement-card .card-description {
   font-size: 18px;
   color: #eaeaea;
 }
+
 .achievement-card .card-description span {
   font-size: 10px;
   color: #999;
 }
+
 .achievement-card p .date {
   font-size: 13px;
   color: #eaeaea;
 }
+
 .company {
   color: #999;
 }
+
 /* OVERLAY MODAL SERTIFIKAT */
 .overlay {
   position: fixed;
@@ -967,7 +982,7 @@ nav .nav-links a:hover {
   height: auto;
   min-height: 460px;
   max-height: 92vh;
-  padding: 35px 30px;
+  padding: 20px;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -1029,6 +1044,7 @@ nav .nav-links a:hover {
   height: auto;
   margin: 0;
   padding: 10px 10px 10px 25px;
+  text-align: left;
   display: flex;
   flex-direction: column;
   border-left: 1px solid #999;
@@ -1114,6 +1130,13 @@ nav .nav-links a:hover {
   transform: scale(1.05);
   color: #fff;
 }
+
+.fa-x-size {
+  font-size: 1.5em;
+  line-height: 0.03125em;
+  vertical-align: -0.1875em;
+}
+
 /* OVERLAY END */ /* ACHIEVEMENT SECTION END */
 
 /* FOOTER SECTION */
@@ -1453,7 +1476,7 @@ nav .nav-links a:hover {
   .gambar {
     width: 175px;
     height: 175px;
-    top: 20px;
+    top: 16px;
     left: 50%;
     transform: translateX(-50%);
     margin-top: 0;
@@ -1582,6 +1605,36 @@ nav .nav-links a:hover {
     gap: 12px;
   }
 
+  .tab-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .tab-btn {
+    width: auto;
+    height: auto;
+    flex: 0 1 auto; /* Lebar tombol menyesuaikan panjang teks, bukan dipaksa sama rata */
+    line-height: 1.2;
+    padding: 8px 10px;
+    margin: 0;
+    font-size: 10.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  /* Perkecil efek zoom saat aktif di HP agar tidak menabrak tombol sebelahnya */
+  #tab1:checked ~ .tab-nav label[for="tab1"],
+  #tab2:checked ~ .tab-nav label[for="tab2"],
+  #tab3:checked ~ .tab-nav label[for="tab3"] {
+    transform: scale(1.03);
+  }
+
   .skill-name {
     display: flex;
     flex-direction: row;
@@ -1682,7 +1735,6 @@ nav .nav-links a:hover {
   .footer-col {
     width: calc(50% - 9px);
     min-width: 0;
-    overflow-wrap: anywhere;
   }
 
   .footer-menu {
