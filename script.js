@@ -36,3 +36,19 @@ closeButtons.forEach(function(button, index) {
 //     overlay.style.pointerEvents = 'none';
 //     });
 // });
+
+
+const navigationButtons = document.querySelectorAll('.next, .prev');
+
+navigationButtons.forEach(function(button) {
+    button.addEventListener('click', function(event) {
+        event.preventDefault();
+
+        const currentOverlay = button.closest('.overlay');
+        const targetId = button.getAttribute('href');
+        const targetOverlay = document.querySelector(targetId);
+
+        currentOverlay.classList.remove('active');
+        targetOverlay.classList.add('active');
+    });
+});
