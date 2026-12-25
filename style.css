@@ -952,7 +952,8 @@ nav .nav-links a:hover {
     opacity 0.3s ease,
     visibility 0.3s ease;
 }
-.overlay:target {
+
+.overlay.active {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -976,7 +977,7 @@ nav .nav-links a:hover {
   transform: scale(0.95);
   transition: transform 0.3s ease;
 }
-.overlay:target .achievement-container {
+.overlay.active .achievement-container {
   transform: scale(1);
 }
 /* Pembungkus Panah Kiri + Gambar + Panah Kanan */
@@ -1619,7 +1620,7 @@ nav .nav-links a:hover {
   }
 
   /* MODAL SERTIFIKAT DI HP */
-  .overlay:target {
+  .overlay.active {
     display: flex;
     align-items: center;
     justify-content: center;
