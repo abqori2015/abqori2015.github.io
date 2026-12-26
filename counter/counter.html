@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Counter UI</title>
+    <link rel="stylesheet" href="counter.css" />
+  </head>
+  <body>
+    <div class="counter-card">
+      <p class="counter-label">Total Hitungan</p>
+
+      <div id="count" class="counter-display">0</div>
+
+      <div class="button-group">
+        <button
+          id="decrease"
+          class="btn-action btn-decrease"
+          aria-label="Kurangi"
+        >
+          −
+        </button>
+        <button id="reset" class="btn-reset">Reset</button>
+        <button
+          id="increase"
+          class="btn-action btn-increase"
+          aria-label="Tambah"
+        >
+          +
+        </button>
+      </div>
+    </div>
+
+    <script src="counter.js"></script>
+  </body>
+</html>
