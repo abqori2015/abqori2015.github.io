@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('.menu-toggle input');
 const nav = document.querySelector('nav ul');
 
 
-menuToggle.addEventListener('click' ,function(){
+menuToggle.addEventListener('click', function () {
     nav.classList.toggle('slide');
 });
 
@@ -18,10 +18,10 @@ const projectSection = document.querySelector('#projectid');
 
 window.addEventListener('scroll', function () {
     const projectTop = projectSection.getBoundingClientRect().top;
-    
+
     if (projectTop <= 1055) {
         backToTopButton.classList.add('show');
-    } 
+    }
     else {
         backToTopButton.classList.remove('show');
     }
@@ -37,17 +37,15 @@ const viewLinkButtons = document.querySelectorAll('#achievementid .view-link');
 const closeButtons = document.querySelectorAll('.close');
 const overlays = document.querySelectorAll('.overlay');
 
-viewLinkButtons.forEach(function(button, index) {
-    button.addEventListener('click', function() {
-        e.preventDefault();
-    overlays[index].classList.add('active');
-    
+viewLinkButtons.forEach(function (button, index) {
+    button.addEventListener('click', function () {
+        overlays[index].classList.add('active');
+
     });
 });
 
-closeButtons.forEach(function(button, index) {
-    button.addEventListener('click', function() {
-        e.preventDefault();
+closeButtons.forEach(function (button, index) {
+    button.addEventListener('click', function () {
         overlays[index].classList.remove('active');
     });
 });
@@ -55,8 +53,8 @@ closeButtons.forEach(function(button, index) {
 
 const navigationButtons = document.querySelectorAll('.next, .prev');
 
-navigationButtons.forEach(function(button) {
-    button.addEventListener('click', function(event) {
+navigationButtons.forEach(function (button) {
+    button.addEventListener('click', function (event) {
         event.preventDefault();
 
         const currentOverlay = button.closest('.overlay');
