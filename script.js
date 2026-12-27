@@ -11,6 +11,12 @@ menuToggle.addEventListener('click', function () {
 
 // HAMBURGER MENU END
 
+// DARK OR LIGHT
+
+
+
+// DARK OR LIGHT END
+
 // BACK TO TOP
 
 const backToTopButton = document.querySelector('.bottom-top');
@@ -67,3 +73,4 @@ navigationButtons.forEach(function (button) {
 });
 
 // ACHIEVEMENT END
+
